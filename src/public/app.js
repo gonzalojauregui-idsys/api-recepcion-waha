@@ -32,6 +32,7 @@ const contacts =[
   { "id": 27, "name": "Joyce Garcia", "number": "5491168715538" },
   { "id": 28, "name": "Juan Mertens", "number": "5491135791350" },
   { "id": 29, "name": "Julia Baldassarre", "number": "5491145782818" },
+  { "id": 46, "name": "Julian Castrogiovani", "number": "5491162132447" },
   { "id": 49, "name": "Leo Leiva", "number": "5491159679622" },
   { "id": 32, "name": "Luciano D'Alessandro", "number": "5493413358424" },
   { "id": 33, "name": "Luciano Mascolo", "number": "5491159022338" },

@@ -3,8 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const { createServer } = require('node:http');
 const configurarWebSocket = require('./websocket');
-const registrarAvisos = require('./routes/avisos.routes');
-const registrarWebhook = require('./routes/webhook.routes');
+const crearRutas = require('./routes');
 const path = require('node:path');
 
 const app = express();
@@ -15,8 +14,7 @@ const wss = configurarWebSocket(server);
 app.use(express.json({ limit: '16kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-registrarAvisos(app);
-registrarWebhook(app, wss);
+app.use(crearRutas(wss));
 
 server.listen(port, '0.0.0.0', () => {
     console.log(
