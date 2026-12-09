@@ -16,36 +16,13 @@
 
   <main class="reception-page">
     <div class="page-intro">
-      <h2>Nuevo aviso</h2>
-      <p>Seleccioná un contacto y el motivo de la visita.</p>
+      <h2>Bienvenido a la recepción</h2>
+      <p>Seleccione una opción para continuar.</p>
     </div>
 
-    <div class="reception-panel">
-      <section class="form-section" aria-labelledby="contact-heading">
-        <h3 id="contact-heading"><span class="section-number" aria-hidden="true">1</span> ¿A quién buscás?</h3>
-        <div id="contact-selector"></div>
-      </section>
-
-      <section class="form-section" aria-labelledby="reason-heading">
-        <h3 id="reason-heading"><span class="section-number" aria-hidden="true">2</span> Motivo de la visita</h3>
-        <p class="field-hint">Podés seleccionar más de una opción.</p>
-        <div id="chips-container"></div>
-      </section>
-
-      <section class="form-section" aria-labelledby="detail-heading">
-        <h3 id="detail-heading"><span class="section-number" aria-hidden="true">3</span> <label
-            for="detalle">Detalle</label><span class="optional-label">Opcional</span></h3>
-        <input type="text" id="detalle" placeholder="Agregá un detalle de la visita">
-      </section>
-
-
-      <div class="form-actions">
-        <button type="button" id="submit-button">Enviar aviso <span aria-hidden="true">→</span></button>
-      </div>
-    </div>
+    <nav class="reception-menu" id="reception-menu" aria-label="Menú de recepción"></nav>
   </main>
-  <script type="module" src="app.js"></script>
-  </script>
+  <script type="module" src="menu.js"></script>
 </body>
 
 </html>

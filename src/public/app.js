@@ -70,50 +70,95 @@ const contactSelector = ContactSelectorWithSearch({
     selectedContactId = id;
   },
 });
-let selectedOptions = new Set();
-
-const chips = AppChips({
-  options: ['🛵 Delivery/PedidosYa', '🤝 Visita/Reunión', '📤 Retiro','📥 Entrega','📦 Paquete/Documentación recibida'],
-  selectedOptions: new Set(),
-  optionLabel: (option) => option,
-  onSelectionChanged: (selected) => {
-    selectedOptions = selected; 
-  },
-});
-document.querySelector('#chips-container').append(chips.element);
 document.querySelector('#contact-selector').append(contactSelector.element);
 
+let selectedOptions = new Set();
+const chipsContainer = document.querySelector('#chips-container');
 
-document.getElementById('submit-button').addEventListener('click', async () => {
-    const number = contacts.find(contact => contact.id === selectedContactId)?.number;
-    const motivos = Array.from(selectedOptions).map(option => option).join(', ');
-    const detalle = document.getElementById('detalle').value;
-    const mensaje = `👋 ¡Hola! Tenés un mensaje desde la recepción.\n*Motivo/s:* ${motivos}\n*Detalle:* ${detalle}`;
+if (chipsContainer) {
+  const chips = AppChips({
+    options: ['🛵 Delivery/PedidosYa', '🤝 Visita/Reunión', '📤 Retiro','📥 Entrega','📦 Paquete/Documentación recibida'],
+    selectedOptions: new Set(),
+    optionLabel: (option) => option,
+    onSelectionChanged: (selected) => {
+      selectedOptions = selected;
+    },
+  });
+  chipsContainer.append(chips.element);
+}
+
+function backToMenu() {
+  
+  window.location.href = './index.html';
+}
+
+
+document.getElementById('enviar-aviso')?.addEventListener('click', async () => {
+    // const number = contacts.find(contact => contact.id === selectedContactId)?.number;
+    // const motivos = Array.from(selectedOptions).map(option => option).join(', ');
+    // const detalle = document.getElementById('detalle').value;
+    // const mensaje = `👋 ¡Hola! Tenés un mensaje desde la recepción.\n*Motivo/s:* ${motivos}\n*Detalle:* ${detalle}`;
+    
+    // try {
+    //     const respuesta = await fetch('./avisos', {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify({
+    //             numero: number,
+    //             mensaje: mensaje,
+    //         }),
+    //     });
+
+    //     const datos = await respuesta.json();
+
+    //     if (!respuesta.ok) {
+    //         throw new Error(datos.error || 'No se pudo enviar el aviso');
+    //     }
+        
+        
+    // } catch (error) {
+    //     alert(error.message);
+    // }
+    sessionStorage.setItem(successKey, '1');
+    backToMenu();
+});
+document.getElementById('enviar-anticipo')?.addEventListener('click', async () => {
+    const campoFecha = document.getElementById('fecha-prevista');
+    if (!campoFecha.reportValidity()) return;
+
+    const responsable = contacts.find(contact => contact.id === selectedContactId)?.name;
+  
+    const empresa = document.getElementById('empresa').value;
+    const descripcion = document.getElementById('descripcion').value;
     
     try {
-        const respuesta = await fetch('./avisos', {
+        const respuesta = await fetch('./pedidos', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                numero: number,
-                mensaje: mensaje,
+                descripcion,
+                empresa,
+                responsable,
+                fechaPrevista: campoFecha.value,
             }),
         });
 
         const datos = await respuesta.json();
 
         if (!respuesta.ok) {
-            throw new Error(datos.error || 'No se pudo enviar el aviso');
+            throw new Error(datos.error || 'No se pudo enviar el anticipo');
         }
-        sessionStorage.setItem(successKey, '1');
-        window.location.reload();
-
         
         
     } catch (error) {
         alert(error.message);
+        return;
     }
+    sessionStorage.setItem(successKey, '1');
+    backToMenu();
 });
 
