@@ -94,33 +94,33 @@ function backToMenu() {
 
 
 document.getElementById('enviar-aviso')?.addEventListener('click', async () => {
-    // const number = contacts.find(contact => contact.id === selectedContactId)?.number;
-    // const motivos = Array.from(selectedOptions).map(option => option).join(', ');
-    // const detalle = document.getElementById('detalle').value;
-    // const mensaje = `👋 ¡Hola! Tenés un mensaje desde la recepción.\n*Motivo/s:* ${motivos}\n*Detalle:* ${detalle}`;
+    const number = contacts.find(contact => contact.id === selectedContactId)?.number;
+    const motivos = Array.from(selectedOptions).map(option => option).join(', ');
+    const detalle = document.getElementById('detalle').value;
+    const mensaje = `👋 ¡Hola! Tenés un mensaje desde la recepción.\n*Motivo/s:* ${motivos}\n*Detalle:* ${detalle}`;
     
-    // try {
-    //     const respuesta = await fetch('./avisos', {
-    //         method: 'POST',
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //         },
-    //         body: JSON.stringify({
-    //             numero: number,
-    //             mensaje: mensaje,
-    //         }),
-    //     });
+    try {
+        const respuesta = await fetch('./avisos', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                numero: number,
+                mensaje: mensaje,
+            }),
+        });
 
-    //     const datos = await respuesta.json();
+        const datos = await respuesta.json();
 
-    //     if (!respuesta.ok) {
-    //         throw new Error(datos.error || 'No se pudo enviar el aviso');
-    //     }
+        if (!respuesta.ok) {
+            throw new Error(datos.error || 'No se pudo enviar el aviso');
+        }
         
         
-    // } catch (error) {
-    //     alert(error.message);
-    // }
+    } catch (error) {
+        alert(error.message);
+    }
     sessionStorage.setItem(successKey, '1');
     backToMenu();
 });
